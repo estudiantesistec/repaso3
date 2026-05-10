@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - Sintaxis HTML | EDUGUAT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            background: linear-gradient(120deg, #06b6d4, #0ea5e9, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        .nav-back {
+            display: inline-block;
+            margin-bottom: 40px;
+            padding: 10px 20px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #06b6d4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .nav-back:hover {
+            background: #334155;
+            border-color: #06b6d4;
+            transform: translateX(-5px);
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
+        .section:nth-child(7) { animation-delay: 0.7s; }
+        .section:nth-child(8) { animation-delay: 0.8s; }
+
+        .tag-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #06b6d4;
+            padding-bottom: 15px;
+        }
+
+        .tag-name {
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9em;
+            color: #0f172a;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #06b6d4;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            color: #38bdf8;
+            margin: 25px 0 15px;
+        }
+
+        .code-block {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            color: #a5f3fc;
+            overflow-x: auto;
+            border-left: 4px solid #06b6d4;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: '< >';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 1.2em;
+            color: #475569;
+            opacity: 0.5;
+        }
+
+        .preview-section {
+            background: #0f172a;
+            border: 2px dashed #334155;
+            border-radius: 8px;
+            padding: 30px 20px;
+            margin: 20px 0;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .preview-label {
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: #0f172a;
+            padding: 0 8px;
+            font-size: 0.8em;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .description {
+            color: #cbd5e1;
+            margin: 15px 0;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+
+        .attribute-list {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+
+        .attribute-list strong {
+            color: #06b6d4;
+        }
+
+        .attribute-item {
+            margin: 10px 0;
+            color: #cbd5e1;
+        }
+
+        /* Preview styles para elementos */
+        .preview-h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #06b6d4;
+        }
+
+        .preview-h2 {
+            font-size: 2em;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .preview-h3 {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #7dd3fc;
+        }
+
+        .preview-img {
+            max-width: 200px;
+            height: auto;
+            border-radius: 6px;
+            border: 2px solid #06b6d4;
+        }
+
+        .preview-hr {
+            width: 100%;
+            border: none;
+            border-top: 2px solid #06b6d4;
+            margin: 20px 0;
+        }
+
+        .preview-link {
+            color: #06b6d4;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .preview-link:hover {
+            color: #38bdf8;
+        }
+
+        .form-preview {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: left;
+        }
+
+        .form-preview label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-preview input,
+        .form-preview select {
+            display: block;
+            width: 100%;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            color: #e2e8f0;
+            font-size: 0.9em;
+        }
+
+        .form-preview input:focus,
+        .form-preview select:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.1);
+        }
+
+        .form-preview option {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        .details-preview {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .details-preview summary {
+            cursor: pointer;
+            color: #06b6d4;
+            font-weight: 600;
+            padding: 10px;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .details-preview summary:hover {
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 4px;
+        }
+
+        .details-preview details[open] summary {
+            color: #38bdf8;
+        }
+
+        .details-preview p {
+            color: #cbd5e1;
+            margin-top: 10px;
+            padding-left: 10px;
+        }
+
+        .tip {
+            background: rgba(6, 182, 212, 0.1);
+            border-left: 4px solid #06b6d4;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            color: #cbd5e1;
+        }
+
+        .tip strong {
+            color: #06b6d4;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .tag-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 AYUDA HTML</h1>
+            <p>Referencia de sintaxis para tu proyecto escolar</p>
+        </header>
+
+        <a href="index.html" class="nav-back">← Volver al Index</a>
+
+        <!-- H1 -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">H1</span>
+                <h2>Título Principal</h2>
+            </div>
+
+            <div class="description">
+                <strong>H1</strong> define el encabezado más importante de la página. Se usa para el título principal y debe haber solo uno por página.
+            </div>
+
+            <h3>Sintaxis:</h3>
+            <div class="code-block">
+&lt;h1&gt;Nombre de la Escuela&lt;/h1&gt;
+            </div>
+
+            <h3>Vista Previa:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div class="preview-h1">Nombre de la Escuela</div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Úsalo una sola vez en cada página para el título principal. Es importante para SEO y accesibilidad.
+            </div>
+        </section>
+
+        <!-- H2 -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">H2</span>
+                <h2>Subtítulos Principales</h2>
+            </div>
+
+            <div class="description">
+                <strong>H2</strong> define un subtítulo o sección principal. Es menos importante que H1 pero más que H3. Puedes usar varios en una página.
+            </div>
+
+            <h3>Sintaxis:</h3>
+            <div class="code-block">
+&lt;h2&gt;Visita Nuestras Secciones&lt;/h2&gt;
+            </div>
+
+            <h3>Vista Previa:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div class="preview-h2">Visita Nuestras Secciones</div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Úsalo para dividir tu página en secciones principales. Ayuda a la estructura y legibilidad.
+            </div>
+        </section>
+
+        <!-- H3 -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">H3</span>
+                <h2>Subtítulos Secundarios</h2>
+            </div>
+
+            <div class="description">
+                <strong>H3</strong> define un subtítulo secundario o subsección. Es más específico que H2 y menos que H4.
+            </div>
+
+            <h3>Sintaxis:</h3>
+            <div class="code-block">
+&lt;h3&gt;Nuestras Instalaciones&lt;/h3&gt;
+            </div>
+
+            <h3>Vista Previa:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div class="preview-h3">Nuestras Instalaciones</div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Úsalo para subsecciones dentro de tus H2. Mantiene la jerarquía visual clara.
+            </div>
+        </section>
+
+        <!-- IMG -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">IMG</span>
+                <h2>Imágenes</h2>
+            </div>
+
+            <div class="description">
+                <strong>IMG</strong> inserta una imagen en la página. Es una etiqueta vacía (no tiene cierre).
+            </div>
+
+            <h3>Sintaxis Básica:</h3>
+            <div class="code-block">
+&lt;img src="ruta/imagen.jpg" width="300"&gt;
+            </div>
+
+            <h3>Atributos Principales:</h3>
+            <div class="attribute-list">
+                <div class="attribute-item">
+                    <strong>src</strong> = Ruta de la imagen (obligatorio). Ej: "escuela.jpg", "galeria/foto.jpg"
+                </div>
+                <div class="attribute-item">
+                    <strong>width</strong> = Ancho de la imagen en píxeles. Ej: width="300"
+                </div>
+                <div class="attribute-item">
+                    <strong>alt</strong> = Texto alternativo si no carga la imagen (importante para accesibilidad)
+                </div>
+            </div>
+
+            <h3>Vista Previa:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <svg class="preview-img" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="200" height="150" fill="#1e293b"/>
+                    <text x="100" y="75" text-anchor="middle" dy="0.3em" fill="#64748b" font-size="14">Imagen de Escuela</text>
+                </svg>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Siempre usa <strong>width</strong> para controlar el tamaño. Para centrar con &lt;center&gt;, coloca la etiqueta &lt;center&gt; alrededor de &lt;img&gt;.
+            </div>
+        </section>
+
+        <!-- HR -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">HR</span>
+                <h2>Línea Separadora</h2>
+            </div>
+
+            <div class="description">
+                <strong>HR</strong> dibuja una línea horizontal para separar secciones. Es una etiqueta vacía (no tiene cierre).
+            </div>
+
+            <h3>Sintaxis:</h3>
+            <div class="code-block">
+&lt;hr&gt;
+            </div>
+
+            <h3>Vista Previa:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div style="width: 100%;">
+                    <hr class="preview-hr">
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Úsala para separar visualmente secciones de contenido. Es muy útil en páginas de documentación.
+            </div>
+        </section>
+
+        <!-- A (Enlaces) -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">A</span>
+                <h2>Enlaces / Hipervínculos</h2>
+            </div>
+
+            <div class="description">
+                <strong>A</strong> crea un enlace a otra página, archivo o sitio externo. El usuario puede hacer clic para navegar.
+            </div>
+
+            <h3>Sintaxis:</h3>
+            <div class="code-block">
+&lt;a href="galeria.html"&gt;Nuestra Galería&lt;/a&gt;
+            </div>
+
+            <h3>Atributos Principales:</h3>
+            <div class="attribute-list">
+                <div class="attribute-item">
+                    <strong>href</strong> = Ruta del destino (obligatorio). Ej: "galeria.html", "index.html", "https://ejemplo.com"
+                </div>
+                <div class="attribute-item">
+                    <strong>target="_blank"</strong> = Abre el enlace en una nueva pestaña (opcional)
+                </div>
+            </div>
+
+            <h3>Ejemplos de Sintaxis:</h3>
+            <div class="code-block">
+&lt;!-- Enlace a otra página --&gt;<br>
+&lt;a href="galeria.html"&gt;Nuestra Galería&lt;/a&gt;<br>
+<br>
+&lt;!-- Enlace a página externa --&gt;<br>
+&lt;a href="https://google.com"&gt;Visita Google&lt;/a&gt;<br>
+<br>
+&lt;!-- Volver al index --&gt;<br>
+&lt;a href="index.html"&gt;Volver al Inicio&lt;/a&gt;
+            </div>
+
+            <h3>Vista Previa:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="#" class="preview-link">Nuestra Galería</a>
+                    <a href="#" class="preview-link">Visita Google</a>
+                    <a href="#" class="preview-link">Volver al Inicio</a>
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Para volver al index desde cualquier página, usa &lt;a href="index.html"&gt;Volver&lt;/a&gt;
+            </div>
+        </section>
+
+        <!-- FORMULARIOS -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">FORM</span>
+                <h2>Formularios</h2>
+            </div>
+
+            <div class="description">
+                <strong>FORM</strong> crea un formulario para que los usuarios ingresen datos. Contiene etiquetas como &lt;label&gt;, &lt;input&gt; y &lt;select&gt;.
+            </div>
+
+            <h3>Estructura Básica:</h3>
+            <div class="code-block">
+&lt;form&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;center&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;label&gt;Nombre del Padre&lt;/label&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;br&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input type="text"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;br&gt;&lt;br&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/center&gt;<br>
+&lt;/form&gt;
+            </div>
+
+            <h3>Etiquetas Dentro de Formularios:</h3>
+
+            <h3 style="margin-top: 20px;">📌 LABEL (Etiqueta/Descripción)</h3>
+            <div class="description">
+                Define una etiqueta descriptiva para un campo del formulario. Ayuda al usuario a entender qué dato debe ingresar.
+            </div>
+            <div class="code-block">
+&lt;label&gt;Nombre Completo&lt;/label&gt;
+            </div>
+
+            <h3 style="margin-top: 20px;">📌 BR (Salto de Línea)</h3>
+            <div class="description">
+                Crea un salto de línea (nueva línea). Es una etiqueta vacía.
+            </div>
+            <div class="code-block">
+&lt;br&gt;
+            </div>
+
+            <h3 style="margin-top: 20px;">📌 INPUT (Campo de Entrada)</h3>
+            <div class="description">
+                Crea un campo donde el usuario puede escribir o seleccionar datos. El tipo depende del atributo <strong>type</strong>.
+            </div>
+
+            <h3>Tipos de INPUT Principales:</h3>
+            <div class="attribute-list">
+                <div class="attribute-item">
+                    <strong>type="text"</strong> = Campo de texto simple. Ej: nombres, direcciones
+                </div>
+                <div class="attribute-item">
+                    <strong>type="email"</strong> = Campo para correo electrónico
+                </div>
+                <div class="attribute-item">
+                    <strong>type="number"</strong> = Campo para números. Ej: edad, teléfono
+                </div>
+                <div class="attribute-item">
+                    <strong>type="date"</strong> = Campo con selector de fecha
+                </div>
+                <div class="attribute-item">
+                    <strong>type="tel"</strong> = Campo para número telefónico
+                </div>
+                <div class="attribute-item">
+                    <strong>type="password"</strong> = Campo donde el texto se oculta
+                </div>
+                <div class="attribute-item">
+                    <strong>type="submit"</strong> = Botón para enviar el formulario
+                </div>
+            </div>
+
+            <h3>Sintaxis de INPUT:</h3>
+            <div class="code-block">
+&lt;input type="text"&gt;<br>
+&lt;input type="email"&gt;<br>
+&lt;input type="number"&gt;<br>
+&lt;input type="date"&gt;<br>
+&lt;input type="tel"&gt;
+            </div>
+
+            <h3>Vista Previa - Formulario Completo:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div class="form-preview">
+                    <label>Nombre del Padre</label>
+                    <input type="text" placeholder="Ingresa tu nombre">
+
+                    <label>Correo Electrónico</label>
+                    <input type="email" placeholder="tu@email.com">
+
+                    <label>Teléfono</label>
+                    <input type="tel" placeholder="+502 7777-7777">
+
+                    <label>Edad</label>
+                    <input type="number" placeholder="25">
+
+                    <label>Fecha de Inscripción</label>
+                    <input type="date">
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Estructura: &lt;label&gt; + &lt;br&gt; + &lt;input&gt; + &lt;br&gt;&lt;br&gt;. Usa &lt;center&gt; alrededor del formulario para centrarlo.
+            </div>
+        </section>
+
+        <!-- SELECT y OPTION -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">SELECT / OPTION</span>
+                <h2>Listas Desplegables</h2>
+            </div>
+
+            <div class="description">
+                <strong>SELECT</strong> crea una lista desplegable. <strong>OPTION</strong> define las opciones dentro de la lista.
+            </div>
+
+            <h3>Sintaxis:</h3>
+            <div class="code-block">
+&lt;select&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;Selecciona una opción&lt;/option&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;Opción 1&lt;/option&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;Opción 2&lt;/option&gt;<br>
+&lt;/select&gt;
+            </div>
+
+            <h3>Estructura Detallada:</h3>
+            <div class="code-block">
+&lt;label&gt;Grado Escolar&lt;/label&gt;<br>
+&lt;br&gt;<br>
+&lt;select&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;Selecciona grado&lt;/option&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;1er Grado&lt;/option&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;2do Grado&lt;/option&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;3er Grado&lt;/option&gt;<br>
+&lt;/select&gt;<br>
+&lt;br&gt;&lt;br&gt;
+            </div>
+
+            <h3>Vista Previa:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div class="form-preview">
+                    <label>Grado Escolar</label>
+                    <select>
+                        <option>Selecciona grado</option>
+                        <option>1er Grado</option>
+                        <option>2do Grado</option>
+                        <option>3er Grado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Usa SELECT cuando tengas varias opciones. Es mejor que múltiples inputs.
+            </div>
+        </section>
+
+        <!-- DETAILS y SUMMARY -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">DETAILS / SUMMARY</span>
+                <h2>Contenido Expandible</h2>
+            </div>
+
+            <div class="description">
+                <strong>DETAILS</strong> crea una sección expandible/plegable. <strong>SUMMARY</strong> define el título que el usuario ve antes de expandir.
+            </div>
+
+            <h3>Sintaxis:</h3>
+            <div class="code-block">
+&lt;details&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;summary&gt;¿Cuál es el horario?&lt;/summary&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;El horario es de 7:00 AM a 4:00 PM&lt;/p&gt;<br>
+&lt;/details&gt;
+            </div>
+
+            <h3>Estructura con Múltiples Preguntas:</h3>
+            <div class="code-block">
+&lt;details&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;summary&gt;¿Cuánto cuesta la inscripción?&lt;/summary&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;La inscripción cuesta Q500&lt;/p&gt;<br>
+&lt;/details&gt;<br>
+<br>
+&lt;details&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;summary&gt;¿Dónde está ubicada?&lt;/summary&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Estamos en la Zona 10, Ciudad de Guatemala&lt;/p&gt;<br>
+&lt;/details&gt;
+            </div>
+
+            <h3>Vista Previa - Preguntas Frecuentes:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div class="details-preview">
+                    <details>
+                        <summary>¿Cuál es el horario de clases?</summary>
+                        <p>El horario es de 7:00 AM a 4:00 PM de lunes a viernes.</p>
+                    </details>
+
+                    <details>
+                        <summary>¿Cuánto cuesta la inscripción?</summary>
+                        <p>La inscripción tiene un costo de Q500.00 más la cuota mensual.</p>
+                    </details>
+
+                    <details>
+                        <summary>¿Dónde está ubicada la escuela?</summary>
+                        <p>Nos encontramos en la Zona 10, Ciudad de Guatemala.</p>
+                    </details>
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Perfecto para páginas de Preguntas Frecuentes. El usuario puede expandir lo que le interesa.
+            </div>
+        </section>
+
+        <!-- CENTER -->
+        <section class="section">
+            <div class="tag-header">
+                <span class="tag-name">CENTER</span>
+                <h2>Centrar Contenido</h2>
+            </div>
+
+            <div class="description">
+                <strong>CENTER</strong> centra horizontalmente todo el contenido dentro de ella. Se usa para alinear elementos al centro.
+            </div>
+
+            <h3>Sintaxis:</h3>
+            <div class="code-block">
+&lt;center&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Nombre de la Escuela&lt;/h1&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;img src="escuela.jpg" width="300"&gt;<br>
+&lt;/center&gt;
+            </div>
+
+            <h3>Vista Previa:</h3>
+            <div class="preview-section">
+                <span class="preview-label">Resultado en navegador</span>
+                <div style="text-align: center;">
+                    <div class="preview-h1">Nombre de la Escuela</div>
+                    <svg viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg" style="max-width: 150px; margin-top: 10px;">
+                        <rect width="150" height="120" fill="#1e293b"/>
+                        <text x="75" y="60" text-anchor="middle" dy="0.3em" fill="#64748b" font-size="12">Imagen Centrada</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Usa &lt;center&gt; alrededor de imágenes, formularios y títulos para centrarlos.
+            </div>
+        </section>
+
+        <footer>
+            <p>📖 Documentación de Sintaxis HTML | Proyecto EDUGUAT | Guatemala 2026</p>
+            <p>Esta guía es una referencia para el desarrollo de tu sistema escolar.</p>
+        </footer>
+    </div>
+</body>
+</html>
